@@ -25,11 +25,11 @@ It features the following fixes and changes:
 - Added an optional "Crit Damage Per Press" line for people that like using weapons like Dahl and Jakobs more for 1 shot 1 kill headshot gameplay. Obviously Dahl weapons are 1 burst instead of 1 shot so it's per press rather than per shot. This line also tells you the burst length for burst fire guns.
 - Added an optional weapon quality display for weapon grinding. It is designed to tell you how good a roll you got on any given weapon. It mostly goes off of parts matching the manufacturer of the body but it accounts for some other stuff like Vladof minigun and E-tech barrels also being good rolls and Tediore parts often being bad rolls even on Tediore guns.
 
-Downsides vs Sean A W's original:
+# Downsides vs Sean A W's original:
 - It's AI
 - It's significantly larger than his was
 
-**From here on down everything is a slightly updated version of the old readme from Sean A W's version of the mod:**
+# **From here on down everything is a slightly updated version of the old readme from Sean A W's version of the mod:**
 
 # Gun DPS
 
@@ -68,12 +68,37 @@ crit_dps  = impact_dps * crit_mult + splash_dps
 
 ## Options
 
+Original options:
 - **Display Duration** - How long the notification stays on screen (1-10 seconds).
 - **Assume Vanilla BPDs** (off by default) - Applies known corrections for unmodded weapon archetypes. Currently handles:
   - Vladof launchers: effective mag size x1.5 (every 3rd shot is free)
   - Torgue AR barrels: treated as pure splash (grenades, cannot crit)
 
   Disable this if you have mods that rework weapon archetypes.
+
+New options:
+- **Show Extra Details** - Add notes in brackets after the DPS (hip fire, element, crit, extra shots, splash...). Off gives a plain 'DPS: x,xxx'.
+- **Show Splash Info** - Show splash damage as a percentage of card damage in the extra details. It is on top of the listed damage.
+- **Show Warning Marker (!)** - Mark weapons with unusual behaviours the mod may not fully account for with (!). Shown even without extra details.
+- **Show DPS On Item Card** - Add the DPS lines to the bonus text on weapon item cards.
+- **Show Crit Damage Per Press** (off by default) - Add a 'Crit DPP' line: damage of one trigger pull if every shot crits. For single-shot weapons and aimed bursts.
+- **Show Damage Per Throw** (off by default) - Tediore guns: add a 'DPT' line, the explosion damage of firing one shot and then reloading (throwing) the gun.
+- **Show Part Quality** (off by default) - Add a 'Quality' line scoring the gun's parts (accessory, rarity, barrel, grip, sight, stock) to help when farming copies.
+- **Show DPS Comparison** - When comparing weapons, show the DPS difference on the item card: green (+) if higher, red (-) if lower.
+- **Show DPS Popup** - Also show the DPS as a temporary popup when viewing a weapon.
+- **Assume Optimal Element Target** (off by default) - Show incendiary guns as if hitting flesh and corrosive guns as if hitting armor, with the elemental bonus applied.
+- **Assume New Game+** - Element bonus for 'Assume Optimal Element Target'. On: 1.75x (True/Ultimate Vault Hunter). Off: 1.5x (Normal).
+- **Include Barrel Spin-Up** - Spinning barrels (e.g. Vladof) start slow. On: DPS includes the slow start, assuming the trigger is held all magazine.
+- **Include Extra Shots** - Some weapons may fire an extra bullet with a shot, using extra ammo. On: DPS includes the average effect.
+- **Include Tediore Reload Explosion** - Tediore guns explode when thrown on reload. On: DPS includes the explosion of an empty-magazine reload hitting the head.
+- **Throw Tediore Guns After First Shot** (off by default) - Tediore explosions grow with ammo left. On: DPS assumes you fire one shot, then reload, instead of emptying the magazine.
+- **Show Aimed Burst DPS** - Dahl guns burst-fire while aiming. On: main DPS is the aimed burst DPS, with hip fire in brackets. Pauses are estimated.
+- **Limit Semi-Automatic Fire Rate** - Semi-automatic guns can't reach their listed fire rate. On: DPS uses your Clicks Per Second if it is lower.
+- **Clicks Per Second** (7 by default) - Estimated trigger pulls per second for semi-automatic weapons.
+- **Debug Logging** (off by default) - Write weapon diagnostics to the console log when a weapon card is shown. Leave off for normal use.
+- **Short Debug Dump** - With Debug Logging on, log only key values for each weapon, not the very long full dump. Off gives the full dump.
+
+**CAUTION** - Do not turn Debug Logging on unless you are trying to identify something, it causes a lag spike every single time you look at a gun.
 
 ## Custom Formulas
 
